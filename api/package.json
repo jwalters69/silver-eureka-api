@@ -1,0 +1,19 @@
+{
+  "name": "chess-puzzle-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@fastify/type-provider-typebox": "^6.3.1",
+    "fastify": "^5.0.0",
+    "postgres": "^3.4.0",
+    "tsx": "^4.19.0",
+    "typebox": "^1.4.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
