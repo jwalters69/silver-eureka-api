@@ -1,5 +1,5 @@
 import type { FastifyPluginAsync } from "fastify";
-import { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
+import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import { Type } from "typebox";
 import type { Puzzle } from "../../schemas/puzzle";
 import {
@@ -9,6 +9,7 @@ import {
 } from "../../schemas/puzzle";
 import { ErrorSchema } from "../../schemas/error";
 import { where, sql, COLS } from "../../plugins/helper";
+import { FilterSchema } from "../../schemas/filter";
 // Routes for /puzzles endpoints
 // Root /puzzles endpoint
 export const puzzlesRoutes: FastifyPluginAsync = async (fastify) => {
@@ -42,12 +43,10 @@ export const puzzlesRoutes: FastifyPluginAsync = async (fastify) => {
     method: "GET",
     url: "/puzzles/random",
     schema: {
-      querystring: PuzzleListQuerySchema,
+      querystring: FilterSchema,
       response: {
         200: PuzzleSchema,
-        404: Type.Object({
-          error: Type.String(),
-        }),
+        404: ErrorSchema,
       },
     },
     handler: async (req, reply) => {
@@ -88,26 +87,3 @@ export const puzzlesRoutes: FastifyPluginAsync = async (fastify) => {
     },
   });
 };
-
-// const opts = {
-//   schema: {
-//     querystring: PuzzleListQuerySchema,
-//     response: {
-//       200: Type.Object({
-//         puzzles: Type.Array(PuzzleSchema),
-//         next: Type.Union([Type.String(), Type.Null()]),
-//       }),
-//     },
-//     handler: async (req) => {
-//       const q = req.query;
-//       const limit = q.limit ?? 20;
-//       const cursor = q.after ? sql`and puzzle_id > ${q.after}` : sql``;
-//       const rows = await sql<Puzzle[]>`select ${COLS} from puzzles
-//       where ${where(q)} ${cursor}
-//       order by puzzle_id limit ${limit}`;
-//       const next = rows.length === limit ? rows[rows.length - 1].puzzleId : null;
-//       return { puzzles: rows, next };
-//     }
-//   },
-// };
-//app.get("/puzzles", opts);

@@ -1,6 +1,5 @@
 import type { FastifyPluginAsync } from "fastify";
-import { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
-import { Type } from "typebox";
+import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import { sql } from "../../plugins/helper";
 import { HealthSchema } from "../../schemas/health";
 

@@ -1,5 +1,6 @@
 import postgres from "postgres";
 import type { Filters } from "../schemas/filter";
+if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
 export const sql = postgres(process.env.DATABASE_URL!, {
   transform: postgres.camel,
 });
