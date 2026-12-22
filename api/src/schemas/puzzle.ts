@@ -11,17 +11,17 @@ export const PuzzleSchema = Type.Object({
   nbPlays: Type.Number(),
   themes: Type.Array(Type.String()),
   gameUrl: Type.String(),
-  openingTags: Type.Array(Type.String()),
+  openingTags: Type.Array(Type.String())
 });
 
 export const PuzzleParamsSchema = Type.Object({
-  id: Type.String(),
+  id: Type.String()
 });
 
 export const PuzzleListQuerySchema = Type.Object({
   ...FilterSchema.properties,
   limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 100, default: 20 })),
-  after: Type.Optional(Type.String()),
+  after: Type.Optional(Type.String())
 });
 
 export type Puzzle = Static<typeof PuzzleSchema>;

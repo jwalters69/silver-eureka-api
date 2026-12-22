@@ -1,0 +1,22 @@
+{
+  "typescript": {
+    "preferSingleLine": false,
+    "preferHanging": false,
+    "arguments.linePerArgument": true,
+    "parameters.linePerParameter": true,
+    "binaryExpression.linePerExpression": true,
+    "memberExpression.linePerExpression": true,
+    "conditionalExpression.linePerExpression": true,
+    "singleLineBody": "maintain",
+    "useBraces": "whenNotSingleLine",
+    "trailingCommas": "never"
+  },
+  "json": {},
+  "dockerfile": {},
+  "excludes": ["**/node_modules", "**/*-lock.json"],
+  "plugins": [
+    "npm:@dprint/typescript@0.104.2",
+    "npm:@dprint/json@0.28.3",
+    "npm:@dprint/dockerfile@0.11.0"
+  ]
+}
