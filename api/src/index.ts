@@ -1,4 +1,3 @@
-import "dotenv/config";
 import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import Fastify from "fastify";
 import registerPuzzleModule from "./modules/puzzle";

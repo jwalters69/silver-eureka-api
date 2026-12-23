@@ -6,7 +6,7 @@ export const registerPuzzleHandlers = (
   service: ReturnType<typeof puzzleService>
 ): void => {
   fastify.get(
-    "/api/puzzles",
+    "api/puzzles",
     async (req, reply) => {
       try {
         const puzzles = await service.getAllPuzzles();
