@@ -1,15 +1,16 @@
-import type { Repository } from "../repository";
+import type { PuzzleRepository } from "../repository";
 
-type PuzzleServiceDependencies = {
-  puzzleRepository: Partial<Repository>;
-};
-// TODO fix puzzleRepository type
-const puzzleService = (puzzleRepository: any) => ({
-  getAllPuzzles: async () => {
-    const puzzles = await puzzleRepository.getAllPuzzles();
+export const puzzleService = (
+  puzzleRepo: PuzzleRepository
+) => ({
+  getAllPuzzles: async (queryParams: any) => { // fix type for queryParams
+    const puzzles = await puzzleRepo.getAllPuzzles(queryParams);
     if (!puzzles) throw new Error("No puzzles found");
     return puzzles;
   }
+  // getPuzzleByID: async(id: string) => {
+  //   const puzzle = await puzzleRepository(id).getPuzzleByID()
+  // }
 });
 
-export default puzzleService;
+export type PuzzleService = ReturnType<typeof puzzleService>;
