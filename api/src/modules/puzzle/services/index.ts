@@ -1,10 +1,10 @@
-import type repository from "../repository";
+import type { Repository } from "../repository";
 
 type PuzzleServiceDependencies = {
-  puzzleRepository: ReturnType<typeof repository>;
+  puzzleRepository: Partial<Repository>;
 };
-
-const puzzleService = ({ puzzleRepository }: PuzzleServiceDependencies) => ({
+// TODO fix puzzleRepository type
+const puzzleService = (puzzleRepository: any) => ({
   getAllPuzzles: async () => {
     const puzzles = await puzzleRepository.getAllPuzzles();
     if (!puzzles) throw new Error("No puzzles found");
