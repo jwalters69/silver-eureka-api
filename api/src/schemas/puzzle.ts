@@ -24,4 +24,11 @@ export const PuzzleListQuerySchema = Type.Object({
   after: Type.Optional(Type.String())
 });
 
+export const PuzzlesResponseSchema = Type.Object({
+  puzzles: Type.Array(PuzzleSchema),
+  count: Type.Integer(),
+  cursor: Type.Union([Type.String(), Type.Null()]),
+  next: Type.Union([Type.String(), Type.Null()])
+});
+
 export type Puzzle = Static<typeof PuzzleSchema>;

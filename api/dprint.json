@@ -4,12 +4,14 @@
     "preferHanging": false,
     "arguments.linePerArgument": true,
     "parameters.linePerParameter": true,
+    "operatorPosition": "nextLine",
     "binaryExpression.linePerExpression": true,
     "memberExpression.linePerExpression": true,
     "conditionalExpression.linePerExpression": true,
     "singleLineBody": "maintain",
     "useBraces": "whenNotSingleLine",
-    "trailingCommas": "never"
+    "trailingCommas": "never",
+    "semicolons": "always"
   },
   "json": {},
   "dockerfile": {},

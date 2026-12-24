@@ -20,8 +20,8 @@ const dbURL = "postgres://"
   + POSTGRES_DB;
 
 export const sql = postgres(
-  process.env.DATABASE_URL ?? dbURL
-  // { transform: postgres.camel }
+  process.env.DATABASE_URL ?? dbURL,
+  { transform: postgres.camel }
 );
 
 // import pg from "pg";

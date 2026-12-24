@@ -6,14 +6,10 @@ import { puzzleService } from "./services/index";
 
 const registerPuzzleModule = (fastify: FastifyInstance): void => {
   // Initialize the repository and service
-  const puzzleRepo = puzzleRepository(sql);
-  const puzzleSrvc = puzzleService(
-    puzzleRepo
-  );
 
   registerPuzzleHandlers(
     fastify,
-    puzzleSrvc
+    puzzleService(puzzleRepository(sql))
   );
 };
 
