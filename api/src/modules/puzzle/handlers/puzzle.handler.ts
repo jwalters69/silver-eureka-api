@@ -1,32 +1,48 @@
+import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import type { FastifyInstance } from "fastify";
+import { ErrorSchema } from "../../../schemas/error";
+import { PuzzleListQuerySchema, PuzzleSchema, PuzzlesResponseSchema } from "../../../schemas/puzzle";
 import type { PuzzleService } from "../services";
 
 export const registerPuzzleHandlers = (
   fastify: FastifyInstance,
   service: PuzzleService
 ): void => {
-  fastify.get(
-    service.getAllPuzzles.path,
-    service.getAllPuzzles.options,
+  const app = fastify.withTypeProvider<TypeBoxTypeProvider>();
+  app.get(
+    "/api/puzzles",
+    {
+      schema: {
+        querystring: PuzzleListQuerySchema,
+        properties: PuzzleSchema,
+        response: {
+          200: PuzzlesResponseSchema,
+          500: ErrorSchema
+        }
+      }
+    },
     async (req, reply) => {
       try {
         const query = req.query;
-        const puzzles = await service.getAllPuzzles.handler(query);
+        const puzzles = await service.getAllPuzzles(query);
         reply.status(200).send(puzzles);
-      } catch (error) {
+      } catch (error: unknown) {
+        req.log.error({ err: error }, "Failed to fetch puzzles");
+        const message = error instanceof Error
+          ? error.message
+          : "An unexpected error occurred";
         reply
           .status(500)
-          .send(error);
+          .send({ error: message });
       }
     }
   );
-  fastify.get(
-    service.getPuzzleByID.path,
-    service.getPuzzleByID.options,
+  app.get(
+    "/api/puzzles/:id",
     async (req: any, reply) => {
       try {
         const { id } = req.params;
-        const puzzle = await service.getPuzzleByID.handler(id);
+        const puzzle = await service.getPuzzleByID(id);
         reply.status(200).send(puzzle);
       } catch (error) {
         reply
