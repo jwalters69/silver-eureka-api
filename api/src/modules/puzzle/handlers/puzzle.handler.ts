@@ -1,7 +1,12 @@
 import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import type { FastifyInstance } from "fastify";
 import { ErrorSchema } from "../../../schemas/error";
-import { PuzzleListQuerySchema, PuzzleSchema, PuzzlesResponseSchema } from "../../../schemas/puzzle";
+import {
+  PuzzleListQuerySchema,
+  PuzzleParamsSchema,
+  PuzzleSchema,
+  PuzzlesResponseSchema
+} from "../../../schemas/puzzle";
 import type { PuzzleService } from "../services";
 
 export const registerPuzzleHandlers = (
@@ -39,15 +44,22 @@ export const registerPuzzleHandlers = (
   );
   app.get(
     "/api/puzzles/:id",
+    {
+      schema: {
+        params: PuzzleParamsSchema,
+        response: { 200: PuzzleSchema, 404: ErrorSchema }
+      }
+    },
     async (req: any, reply) => {
       try {
         const { id } = req.params;
         const puzzle = await service.getPuzzleByID(id);
         reply.status(200).send(puzzle);
       } catch (error) {
+        const message = error instanceof Error ? error.message : "Puzzle not found";
         reply
-          .status(500)
-          .send(error);
+          .status(404)
+          .send({ error: message });
       }
     }
   );

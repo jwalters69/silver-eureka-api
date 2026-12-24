@@ -13,3 +13,6 @@ Content-Type: application.json
 ###
 GET http://localhost:3000/api/puzzles/0009B
 Content-Type: application.json
+###
+GET http://localhost:3000/api/puzzles/asdfasd
+Content-Type: application.json
